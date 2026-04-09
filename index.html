@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AffiliateSystem | Empowering Your Dreams</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-blue: #0a4d8c;
+            --accent-green: #76c043;
+            --dark-navy: #0a2540;
+            --light-bg: #f8fafc;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: white; color: #333; overflow-x: hidden; }
+        .hidden-section { display: none !important; }
+
+        /* Navbar */
+        .navbar { background: white; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 600; color: var(--dark-navy) !important; font-size: 0.95rem; }
+        .btn-join { background: var(--primary-blue); color: white !important; border-radius: 50px; padding: 8px 25px; }
+
+        /* Hero */
+        .hero-section { padding: 80px 0; background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%); }
+        .hero-title { font-weight: 800; font-size: 3.5rem; color: var(--dark-navy); line-height: 1.2; }
+        .hero-title span { color: var(--primary-blue); }
+
+        /* Cards */
+        .plan-card {
+            border: 2px solid #f0f0f0; border-radius: 25px; padding: 35px; transition: 0.3s;
+            position: relative; background: white; height: 100%;
+        }
+        .plan-card.popular { border-color: var(--primary-blue); transform: scale(1.05); z-index: 2; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .popular-badge {
+            position: absolute; top: 0; right: 0; background: var(--primary-blue);
+            color: white; padding: 5px 20px; font-size: 0.7rem; font-weight: 800; border-bottom-left-radius: 20px;
+        }
+
+        /* Dashboard (GrowWay Style) */
+        .sidebar { width: 260px; background: var(--dark-navy); height: 100vh; position: fixed; color: white; z-index: 1000; }
+        .main-panel { margin-left: 260px; background: #f0f2f5; min-height: 100vh; padding: 30px; }
+        .sidebar-link { color: #a2aab2; padding: 15px 25px; display: block; text-decoration: none; border-left: 4px solid transparent; }
+        .sidebar-link.active { background: rgba(255,255,255,0.05); color: white; border-left-color: var(--accent-green); }
+        .stat-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 4px solid var(--primary-blue); }
+
+        @media (max-width: 992px) { .sidebar { display: none; } .main-panel { margin-left: 0; } }
+    </style>
+</head>
+<body>
+
+<div id="home-page">
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">AS<span class="text-success">.</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link mx-2" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="#plans">Plans</a></li>
+                    <li class="nav-item ms-lg-4"><a class="nav-link text-primary" href="#" onclick="showSection('dash-page')">Login</a></li>
+                    <li class="nav-item"><a class="nav-link btn-join" href="#plans">Join Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="hero-title mb-4">Your Dream, Your Business, <span>Our Support</span></h1>
+                    <p class="lead text-muted mb-5">Empowering individuals through direct selling opportunities with premium skincare products.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#plans" class="btn btn-primary btn-lg px-5 rounded-pill shadow">Join Now</a>
+                        <a href="#plans" class="btn btn-outline-dark btn-lg px-5 rounded-pill">View Plans</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <img src="https://img.freepik.com/free-photo/cosmetic-products-composition_23-2148761611.jpg" class="img-fluid rounded-5 shadow-lg" alt="Skincare">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-5" id="plans">
+        <div class="container text-center mb-5">
+            <h2 class="fw-bold">Choose Your Bundle</h2>
+        </div>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="plan-card">
+                        <h6 class="text-muted fw-bold small">STARTER BUNDLE</h6>
+                        <div class="h3 fw-bold my-3 text-primary">PKR 1,500</div>
+                        <span class="badge bg-light text-primary mb-3">40 Points</span>
+                        <p class="small text-muted mb-4">Face Wash, Moisturizer</p>
+                        <button class="btn btn-outline-primary w-100 rounded-pill" onclick="goStep2('Starter', 1500)">Get Started</button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="plan-card popular">
+                        <div class="popular-badge">MOST POPULAR</div>
+                        <h6 class="text-muted fw-bold small">PREMIUM BUNDLE</h6>
+                        <div class="h3 fw-bold my-3 text-primary">PKR 4,500</div>
+                        <span class="badge bg-primary mb-3">120 Points</span>
+                        <p class="small text-muted mb-4">Full 6-product skincare kit</p>
+                        <button class="btn btn-primary w-100 rounded-pill shadow" onclick="goStep2('Premium', 4500)">Get Started</button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="plan-card">
+                        <h6 class="text-muted fw-bold small">ELITE BUNDLE</h6>
+                        <div class="h3 fw-bold my-3 text-primary">PKR 6,000</div>
+                        <span class="badge bg-light text-primary mb-3">200 Points</span>
+                        <p class="small text-muted mb-4">Complete 8-product collection</p>
+                        <button class="btn btn-outline-primary w-100 rounded-pill" onclick="goStep2('Elite', 6000)">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="pay-page" class="hidden-section py-5 bg-light" style="min-height: 100vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card p-4 border-0 shadow-lg rounded-4">
+                    <h4 class="fw-bold text-center">Activation Flow</h4>
+                    <hr>
+                    <div class="bg-primary text-white p-3 rounded-3 text-center mb-4">
+                        <small id="sel-plan">Bundle</small>
+                        <h2 class="fw-bold mb-0" id="sel-price">PKR 0</h2>
+                    </div>
+                    <div class="alert alert-warning small">
+                        <strong>EasyPaisa:</strong> 0302-0038140 (Ahmed Raza)<br>
+                        Transfer amount and enter details below.
+                    </div>
+                    <input type="text" id="user-name" class="form-control mb-3" placeholder="Full Name">
+                    <input type="text" id="user-id" class="form-control mb-4" placeholder="Username (e.g. raza123)">
+                    <button class="btn btn-success w-100 py-3 fw-bold" onclick="finalizeJoin()">COMPLETE REGISTRATION</button>
+                    <button class="btn btn-link w-100 mt-2 text-muted" onclick="location.reload()">Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="dash-page" class="hidden-section">
+    <div class="sidebar">
+        <div class="p-4 border-bottom border-secondary text-center">
+            <h4 class="fw-bold text-white mb-0">AS <span class="text-success">Portal</span></h4>
+        </div>
+        <nav class="mt-3">
+            <a href="#" class="sidebar-link active"><i class="bi bi-grid-1x2-fill me-2"></i> Dashboard</a>
+            <a href="#" class="sidebar-link"><i class="bi bi-people me-2"></i> Team</a>
+            <a href="#" class="sidebar-link"><i class="bi bi-wallet2 me-2"></i> E-Wallet</a>
+            <a href="#" onclick="location.reload()" class="sidebar-link text-danger mt-5"><i class="bi bi-power me-2"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-panel">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold">Welcome, <span id="d-name" class="text-primary">User</span>!</h4>
+            <span class="badge bg-white text-dark shadow-sm p-2 px-3 rounded-pill" id="d-bundle">Plan: -</span>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3"><div class="stat-card"><h6>E-WALLET</h6><div class="h4 fw-bold">Rs. 0.00</div></div></div>
+            <div class="col-md-3"><div class="stat-card"><h6>GRAND TOTAL</h6><div class="h4 fw-bold">Rs. 0.00</div></div></div>
+            <div class="col-md-3"><div class="stat-card"><h6>TOTAL POINTS</h6><div class="h4 fw-bold" id="d-pts">0</div></div></div>
+            <div class="col-md-3"><div class="stat-card"><h6>RANK</h6><div class="h4 fw-bold text-success">Consultant</div></div></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card p-4 border-0 shadow-sm rounded-4">
+                    <h6 class="fw-bold mb-4">Earning Graph</h6>
+                    <canvas id="incomeChart" height="150"></canvas>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 border-0 shadow-sm rounded-4 bg-dark text-white mb-4">
+                    <h6 class="fw-bold mb-3">Rank Achievers</h6>
+                    <small class="d-block border-bottom border-secondary py-2">Sana Khan - Manager</small>
+                    <small class="d-block py-2">Ali Raza - Senior Manager</small>
+                </div>
+                <div class="card p-3 border-0 shadow-sm rounded-4 border-start border-5 border-danger">
+                    <h6 class="fw-bold text-danger mb-2">Your Referral Link</h6>
+                    <input type="text" class="form-control form-control-sm mb-2" value="https://affiliatesystem.com/ref?id=user" readonly>
+                    <button class="btn btn-sm btn-danger">Copy Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let pName = ""; let pPrice = 0;
+
+    function goStep2(n, p) {
+        pName = n; pPrice = p;
+        document.getElementById('sel-plan').innerText = n + " Bundle";
+        document.getElementById('sel-price').innerText = "PKR " + p;
+        showSection('pay-page');
+    }
+
+    function finalizeJoin() {
+        const name = document.getElementById('user-name').value;
+        const id = document.getElementById('user-id').value;
+        if(!name || !id) return alert("Fill all fields!");
+
+        document.getElementById('d-name').innerText = name;
+        document.getElementById('d-bundle').innerText = "Plan: " + pName;
+        document.getElementById('d-pts').innerText = (pPrice / 30).toFixed(0);
+
+        showSection('dash-page');
+        initChart();
+    }
+
+    function showSection(id) {
+        document.getElementById('home-page').classList.add('hidden-section');
+        document.getElementById('pay-page').classList.add('hidden-section');
+        document.getElementById('dash-page').classList.add('hidden-section');
+        document.getElementById(id).classList.remove('hidden-section');
+        window.scrollTo(0,0);
+    }
+
+    function initChart() {
+        const ctx = document.getElementById('incomeChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['W1', 'W2', 'W3', 'W4'],
+                datasets: [{ label: 'PKR', data: [0, 1200, 3500, 8000], borderColor: '#0a4d8c', fill: true, backgroundColor: 'rgba(10,77,140,0.1)' }]
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
